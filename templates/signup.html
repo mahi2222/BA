@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2 class="text-center mb-4">Create Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        <!-- Loop through form fields to apply bootstrap styling if needed, though widgets handle classes -->
+        {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary mt-3">Sign Up</button>
+    </form>
+    <p class="text-center mt-3">Already have an account? <a href="{% url 'signin' %}">Sign In</a></p>
+</div>
+{% endblock %}

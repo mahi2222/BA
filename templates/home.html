@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to the Auth System</h1>
+    <p class="lead">This is a demo of custom user authentication implementation.</p>
+    {% if user.is_authenticated %}
+        <div class="alert alert-success mt-4">
+            <h4>You are logged in!</h4>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Code:</strong> {{ user.user_code }}</p>
+            <p><strong>Mobile:</strong> {{ user.country_code }} {{ user.mobile_number }}</p>
+        </div>
+    {% else %}
+        <div class="mt-4">
+            <a href="{% url 'signup' %}" class="btn btn-lg btn-primary me-2">Sign Up</a>
+            <a href="{% url 'signin' %}" class="btn btn-lg btn-secondary">Sign In</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
